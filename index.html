@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9dfc9">
+  <title>Le petit train de Noël</title>
+  <style>
+    :root{
+      --paper:#f3ead7;--ink:#46382c;--muted:#806d55;--green:#405747;
+      --green-dark:#293d31;--red:#963f35;--gold:#b58a43;--line:#c8b58f;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+      background:radial-gradient(ellipse at top,#fbf5e9 0,#e9dfc9 58%,#d9c9a9 100%);min-height:100vh}
+    .page{max-width:1120px;margin:auto;padding:26px 16px 38px;text-align:center}
+    header{margin:0 auto 20px}
+    .eyebrow{font-size:.82rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-style:italic}
+    h1{font-size:clamp(2.25rem,6vw,4rem);font-weight:normal;margin:9px 0 4px;color:#4b3829}
+    .subtitle{font-size:1.15rem;font-style:italic;color:var(--muted)}
+    .landscape{position:relative;overflow:hidden;border:8px solid #f7efdf;outline:1px solid #aa9068;
+      box-shadow:0 12px 30px #493b2b30;background:#d9e0dc;border-radius:2px}
+    .landscape svg{display:block;width:100%;height:auto}
+    .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .flake{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#fffdf5;
+      box-shadow:0 0 3px #fff;animation:fall linear infinite}
+    @keyframes fall{to{transform:translate(18px,440px);opacity:.2}}
+    .train{transform:translateX(0);transition:transform 1.1s ease}
+    .smoke{transform-box:fill-box;transform-origin:center;animation:puff 2.8s ease-out infinite}
+    @keyframes puff{0%{opacity:.55;transform:translate(0,0) scale(.7)}100%{opacity:0;transform:translate(24px,-38px) scale(1.5)}}
+    .journey{max-width:780px;margin:24px auto 0;padding:22px 18px 24px;
+      background:#f8f1e4b8;border:1px solid var(--line);box-shadow:0 5px 18px #58452a12}
+    .ornament{color:var(--gold);font-size:2rem;line-height:1;margin-bottom:8px}
+    .day-label{font-style:italic;color:var(--muted);font-size:1rem}
+    h2{font-weight:normal;font-size:clamp(1.7rem,4vw,2.4rem);margin:7px 0 9px}
+    .message{font-size:1.15rem;line-height:1.5;max-width:620px;margin:0 auto 16px}
+    .audio-box{max-width:480px;margin:18px auto 12px;padding:13px;border:1px dashed var(--line);background:#fffaf0}
+    .audio-box p{margin:0 0 9px;font-style:italic}
+    audio{width:100%;display:block}
+    .audio-note{display:block;margin-top:8px;color:var(--muted);font-size:.85rem}
+    .controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+    button{font:inherit;cursor:pointer}
+    .nav{border:1px solid var(--green);background:var(--green);color:#fff8e9;padding:11px 18px;
+      box-shadow:0 3px 0 var(--green-dark);border-radius:2px}
+    .nav.secondary{background:transparent;color:var(--ink);border-color:#9c8764;box-shadow:none}
+    button:disabled{opacity:.35;cursor:not-allowed}
+    .counter{min-width:76px;color:var(--muted);font-style:italic}
+    .chapters{max-width:900px;margin:26px auto 0}
+    .chapters h3{font-weight:normal;font-size:1.45rem;margin:0 0 12px}
+    .chapter-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+    .chapter{min-height:58px;border:1px solid #bca77e;background:#f7efdf;color:var(--ink);
+      border-radius:2px;padding:8px 4px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+    .chapter .symbol{font-size:1.2rem;color:var(--gold);line-height:1}
+    .chapter .number{font-size:.83rem}
+    .chapter:disabled{opacity:.42;background:#e8dfce}
+    .chapter.active{background:#e8dcc1;border:2px solid var(--gold)}
+    .chapter:focus-visible,.nav:focus-visible{outline:3px solid #bd8f42;outline-offset:3px}
+    .hint{color:var(--muted);font-size:.95rem;font-style:italic;margin:12px 0 0}
+    footer{margin:24px auto 0;color:var(--muted);font-size:.9rem;font-style:italic}
+    @media(max-width:620px){
+      .page{padding:20px 10px 28px}.landscape{border-width:5px}
+      .journey{padding:18px 12px}.message{font-size:1.04rem}
+      .chapter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+      .chapter{min-height:53px}
+      .nav{padding:10px 13px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="eyebrow">Une histoire à découvrir, jour après jour</div>
+      <h1>Le petit train de Noël</h1>
+      <div class="subtitle">Un voyage au cœur de l’hiver, rien que pour toi</div>
+    </header>
+
+    <section class="landscape" aria-label="Paysage d'hiver avec un train rouge">
+      <svg viewBox="0 0 1100 430" role="img" aria-label="Un petit train rouge traverse un paysage de montagnes enneigées">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cbd8d4"/><stop offset="1" stop-color="#f2e8d5"/></linearGradient>
+          <linearGradient id="snowground" x2="0" y2="1"><stop stop-color="#f6f0e2"/><stop offset="1" stop-color="#c8c9bc"/></linearGradient>
+        </defs>
+        <rect width="1100" height="430" fill="url(#sky)"/>
+        <path d="M0 245 130 72 225 180 360 35 510 210 650 76 790 194 920 44 1100 215V430H0Z" fill="#87978d"/>
+        <path d="m75 143 55-71 45 63-29-12-16 15-19-17z m225-32 60-76 66 84-38-22-28 16-23-21z m290 49 60-84 63 83-35-20-28 17-22-24z m265-39 65-77 70 85-40-23-29 17-24-23z" fill="#faf5e8"/>
+        <path d="M0 260Q180 200 360 280T720 270T1100 250V430H0Z" fill="url(#snowground)"/>
+        <g fill="#344b3d">
+          <path d="m30 370 55-150 55 150z m105 0 43-120 43 120z m740 0 55-150 55 150z m105 0 43-120 43 120z"/>
+          <path d="m220 365 37-102 37 102z m560 0 42-116 42 116z" fill="#49614e"/>
+        </g>
+        <g stroke="#66513d" stroke-width="3">
+          <path d="M425 300v-65l48-38 52 38v65z" fill="#b9a58b"/>
+          <path d="m413 239 60-50 63 50" fill="#873f34"/>
+          <rect x="449" y="258" width="19" height="42" fill="#66513c"/>
+          <path d="M530 316v-54l40-31 44 31v54z" fill="#d0b99a"/>
+          <path d="m520 265 50-41 55 41" fill="#52634e"/>
+          <rect x="547" y="278" width="16" height="19" fill="#e9d8a9"/>
+        </g>
+        <!-- Rails and sleepers -->
+        <path d="M0 380Q250 350 440 374T780 370T1100 354M0 397Q250 367 440 391T780 387T1100 371" fill="none" stroke="#66513c" stroke-width="6"/>
+        <path d="M55 378l4 18m75-27 4 18m75-27 4 18m75-25 4 18m75-22 4 18m75-17 4 18m75-15 4 18m75-14 4 18m75-14 4 18m75-14 4 18m75-15 4 18m75-19 4 18m75-19 4 18m75-20 4 18m75-22 4 18" stroke="#765b40" stroke-width="5"/>
+        <g id="train" class="train">
+          <g class="smoke" fill="#fff" opacity=".65"><circle cx="95" cy="254" r="12"/><circle cx="108" cy="239" r="15"/></g>
+          <path d="M45 325h135v38H45z" fill="#873e32" stroke="#4d3429" stroke-width="4"/>
+          <path d="M55 325v-45h75v45z" fill="#9b4b3c" stroke="#4d3429" stroke-width="4"/>
+          <rect x="70" y="291" width="23" height="22" fill="#e6d5ad"/><rect x="103" y="291" width="18" height="22" fill="#e6d5ad"/>
+          <path d="M70 280h44l-9-21H81z" fill="#3f3b32"/><rect x="77" y="250" width="25" height="12" fill="#3f3b32"/>
+          <path d="M180 338h30v25h-30z" fill="#304638"/>
+          <circle class="wheel" cx="65" cy="365" r="15" fill="#3b3329" stroke="#d0b88e" stroke-width="4"/>
+          <circle class="wheel" cx="155" cy="365" r="15" fill="#3b3329" stroke="#d0b88e" stroke-width="4"/>
+          <path d="M45 344h132" stroke="#d0a45b" stroke-width="4"/>
+        </g>
+      </svg>
+      <div class="snow" id="snow" aria-hidden="true"></div>
+    </section>
+
+    <main>
+      <section class="journey" aria-live="polite">
+        <div class="ornament" id="ornament">✦</div>
+        <div class="day-label" id="dayLabel">Le voyage commence</div>
+        <h2 id="chapterTitle">En route vers Noël</h2>
+        <p class="message" id="chapterMessage">Un petit voyage t’attend. Choisis une étoile pour découvrir ton histoire du jour.</p>
+        <div class="audio-box" id="audioBox" hidden>
+          <p>Un petit message rien que pour toi</p>
+          <audio id="player" controls preload="none"></audio>
+          <small class="audio-note" id="audioNote">Appuie sur lecture pour écouter ton histoire.</small>
+        </div>
+        <div class="controls">
+          <button class="nav secondary" id="previous" type="button" disabled>← Revenir</button>
+          <span class="counter" id="counter">Départ</span>
+          <button class="nav" id="next" type="button" disabled>Étape suivante →</button>
+        </div>
+      </section>
+
+      <section class="chapters" aria-labelledby="chaptersHeading">
+        <h3 id="chaptersHeading">Les étoiles du voyage</h3>
+        <div class="chapter-grid" id="chapterGrid"></div>
+        <p class="hint" id="unlockHint">Une nouvelle histoire se dévoilera chaque jour à partir du 1er décembre.</p>
+      </section>
+    </main>
+    <footer>Avec tout mon amour · Joyeux mois de décembre</footer>
+  </div>
+
+  <script>
+    "use strict";
+    const TOTAL_CHAPTERS = 24;
+    const titles = [
+      "Le départ","La forêt des secrets","Le pont enneigé","Le village aux fenêtres dorées",
+      "La halte des voyageurs","Les sapins argentés","La petite gare","La vallée silencieuse",
+      "Le lac gelé","La maison du garde-barrière","La montée des montagnes","Le marché de Noël",
+      "La nuit étoilée","Le refuge des montagnes","Le chemin des lanternes","La forêt profonde",
+      "Le vieux moulin","La cloche du village","Le col enneigé","La lumière au loin",
+      "Le dernier virage","La grande descente","La veille de Noël","La destination secrète"
+    ];
+    const messages = [
+      "Le voyage commence ! Installe-toi confortablement : notre petite locomotive a vingt-quatre étapes à parcourir avant Noël.",
+      "Les sapins se rapprochent et la neige crisse sous les roues. Le voyage ne fait que commencer…",
+      "Un petit pont de bois nous attend, suspendu au-dessus d’un ruisseau presque entièrement gelé.",
+      "Au loin, quelques fenêtres brillent. Dans ce village, on prépare déjà les fêtes.",
+      "La locomotive ralentit pour une courte halte. Le temps de regarder les flocons danser…",
+      "Les branches des sapins portent de petits manteaux blancs. Quel joli décor !",
+      "Une gare se dessine entre les arbres. Peut-être quelqu’un nous attend-il sur le quai ?",
+      "La vallée est calme. On n’entend que le train et le vent qui joue dans les branches.",
+      "Un lac gelé reflète le ciel d’hiver. La locomotive poursuit doucement son chemin.",
+      "Un garde-barrière nous salue au passage. Il connaît tous les secrets de la montagne.",
+      "La pente devient plus raide : notre petite locomotive s’accroche et grimpe courageusement.",
+      "Des guirlandes illuminent les étals du marché. Ça sent presque le pain d’épices !",
+      "La nuit tombe et les étoiles apparaissent une à une au-dessus des sommets.",
+      "Un refuge chaleureux se cache dans la montagne. Une lumière danse derrière ses fenêtres.",
+      "Des lanternes éclairent le chemin. Elles nous guident vers la suite de notre aventure.",
+      "La forêt devient plus profonde, mais notre train connaît la route. Fais-lui confiance.",
+      "Un vieux moulin se tient près du chemin, immobile sous son manteau de neige.",
+      "Une cloche résonne au loin. Le village nous rappelle que Noël approche.",
+      "Nous franchissons le col. De l’autre côté, le paysage promet d’être magnifique.",
+      "Une lumière apparaît à l’horizon. Notre destination n’est plus très loin.",
+      "Encore un virage et nous apercevrons peut-être le terminus…",
+      "La locomotive entame la dernière descente. Quel voyage déjà parcouru !",
+      "Demain, c’est Noël. Le train avance doucement vers sa dernière étape.",
+      "Nous y sommes presque… Que cette dernière étape t’apporte toute la magie de Noël. Joyeux Noël !"
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let currentChapter = 0; // 0 = écran d'accueil, 1..24 = chapitres
+
+    // Utilise explicitement le calendrier de Paris pour les dates de déverrouillage.
+    function parisDateParts() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      const values = {};
+      for (const part of parts) if (part.type !== "literal") values[part.type] = part.value;
+      return { year: Number(values.year), month: Number(values.month), day: Number(values.day) };
+    }
+    function unlockedCount() {
+      const {year, month, day} = parisDateParts();
+      if (month < 12) return 0;
+      if (month > 12) return TOTAL_CHAPTERS;
+      return Math.min(TOTAL_CHAPTERS, Math.max(0, day));
+    }
+    function audioPath(chapter) {
+      return `jour-${String(chapter).padStart(2, "0")}.m4a`;
+    }
+    function showChapter(chapter) {
+      if (chapter < 1 || chapter > unlockedCount()) return;
+      currentChapter = chapter;
+      render();
+    }
+    function render() {
+      const available = unlockedCount();
+      const isWelcome = currentChapter === 0;
+      $("dayLabel").textContent = isWelcome ? "Le voyage commence" : `Étape ${currentChapter} sur 24`;
+      $("chapterTitle").textContent = isWelcome ? "En route vers Noël" : titles[currentChapter - 1];
+      $("chapterMessage").textContent = isWelcome
+        ? (available === 0
+          ? "Le petit train se prépare pour son grand voyage. La première histoire sera disponible le 1er décembre."
+          : "Un petit voyage t’attend. Choisis une étoile pour retrouver les histoires déjà dévoilées.")
+        : messages[currentChapter - 1];
+      $("counter").textContent = isWelcome ? "Départ" : `${currentChapter} / 24`;
+      $("ornament").textContent = isWelcome ? "✦" : "★";
+      $("previous").disabled = isWelcome || currentChapter <= 1;
+      $("next").disabled = isWelcome || currentChapter >= available;
+      $("next").textContent = currentChapter === TOTAL_CHAPTERS ? "Fin du voyage" : "Étape suivante →";
+
+      const audioBox = $("audioBox");
+      const player = $("player");
+      if (isWelcome) {
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+        audioBox.hidden = true;
+      } else {
+        const path = audioPath(currentChapter);
+        if (player.getAttribute("src") !== path) {
+          player.pause();
+          player.src = path;
+          player.load();
+        }
+        $("audioNote").textContent = "Appuie sur lecture pour écouter ton histoire.";
+        audioBox.hidden = false;
+      }
+      $("train").style.transform = `translateX(${Math.min(currentChapter * 25, 520)}px)`;
+      document.querySelectorAll(".chapter").forEach((button) => {
+        const n = Number(button.dataset.chapter);
+        button.classList.toggle("active", n === currentChapter);
+        button.setAttribute("aria-current", n === currentChapter ? "step" : "false");
+      });
+      const hint = $("unlockHint");
+      hint.textContent = available === 0
+        ? "Une nouvelle histoire se dévoilera chaque jour à partir du 1er décembre."
+        : available === TOTAL_CHAPTERS
+          ? "Les 24 histoires sont maintenant disponibles. Tu peux les réécouter quand tu le souhaites."
+          : `${available} histoire${available > 1 ? "s sont" : " est"} disponible${available > 1 ? "s" : ""}. La prochaine étoile s’ouvrira demain.`;
+    }
+    function buildChapterButtons() {
+      const grid = $("chapterGrid");
+      grid.innerHTML = "";
+      for (let n = 1; n <= TOTAL_CHAPTERS; n++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "chapter";
+        button.dataset.chapter = String(n);
+        button.innerHTML = `<span class="symbol" aria-hidden="true">✦</span><span class="number">Jour ${n}</span>`;
+        button.addEventListener("click", () => showChapter(n));
+        grid.appendChild(button);
+      }
+    }
+    $("previous").addEventListener("click", () => {
+      if (currentChapter > 1) showChapter(currentChapter - 1);
+    });
+    $("next").addEventListener("click", () => {
+      if (currentChapter < unlockedCount()) showChapter(currentChapter + 1);
+    });
+
+    // Flocons décoratifs, sans dépendance externe.
+    for (let i = 0; i < 38; i++) {
+      const flake = document.createElement("i");
+      flake.className = "flake";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+      flake.style.animationDelay = `${-Math.random() * 12}s`;
+      $("snow").appendChild(flake);
+    }
+    buildChapterButtons();
+    render();
+  </script>
+</body>
+</html>
