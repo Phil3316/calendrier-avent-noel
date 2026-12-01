@@ -1,0 +1,10 @@
+LE PETIT TRAIN DE NOËL — VERSION AVEC LES 24 AUDIOS
+
+Le site utilise directement les 24 enregistrements M4A d'origine.
+Les fichiers sont dans audio/ et nommés jour-01.m4a à jour-24.m4a.
+
+Le lecteur est le lecteur audio natif du navigateur. Sur iPhone/Safari, le format M4A est pris en charge.
+Les étapes se débloquent selon la date de Paris, du 1er au 24 décembre 2026. Le 24 décembre et après, les 24 épisodes restent accessibles.
+Les épisodes déjà débloqués restent réécoutables. Les boutons Précédent/Suivant restent dans la plage des épisodes débloqués.
+
+Pour publier le site, le dossier doit être déployé en entier, avec index.html et le dossier audio à son niveau.

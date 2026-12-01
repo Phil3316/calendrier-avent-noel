@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eee5d3"><title>Le petit train de Noël</title>
+<style>
+:root{--ink:#49372c;--paper:#f3ead8;--gold:#bd9148;--red:#91372e;--pine:#344f42}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:#e6dac4}
+main{min-height:100vh;padding:clamp(14px,3vw,34px);background:radial-gradient(ellipse at 50% 0%,#fff9ec,#eee3cf 65%,#ddceb6)}
+header{text-align:center;margin:0 auto 18px}.eyebrow{font-style:italic;letter-spacing:2px;color:#8b6c4a;font-size:15px}
+h1{font-size:clamp(34px,5vw,58px);font-weight:normal;margin:7px 0;color:#624334}.sub{font-style:italic;color:#806c57;margin:0;font-size:18px}
+.frame{max-width:1180px;margin:auto;border:8px solid #e8d9bc;outline:1px solid #b89a6b;box-shadow:0 12px 34px #57422b33;background:#d8dfd8}
+svg{display:block;width:100%;height:auto}.star{cursor:pointer;transform-box:fill-box;transform-origin:center}.star.locked{opacity:.42;cursor:default}.star.ready:hover{filter:drop-shadow(0 0 9px #fff3a5);transform:scale(1.18)}.star.pop{animation:pop .7s ease 2}
+@keyframes pop{50%{transform:scale(1.8);filter:drop-shadow(0 0 18px #fff4a8)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:turn 1.2s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.smoke{animation:smoke 2.4s ease-out infinite}@keyframes smoke{to{opacity:0;transform:translate(-12px,-34px) scale(1.6)}}
+.snow{animation:fall 9s linear infinite}@keyframes fall{to{transform:translateY(440px)}}
+.actions{max-width:1180px;margin:15px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button{font:17px Georgia,serif;color:#563e30;background:linear-gradient(#fff9ed,#e9d9bd);border:1px solid #a88a60;border-radius:3px;padding:10px 18px;box-shadow:0 2px #b69a76;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.status{font-size:18px;text-align:center;flex:1;min-width:190px}
+.count{text-align:center;color:#765a3e;font-style:italic;margin:14px auto 0;font-size:18px}.tip{text-align:center;color:#85715c;font-style:italic;margin:10px auto}
+.modal-bg{position:fixed;inset:0;background:#211a16bb;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal-bg.show{display:flex}
+.modal{background:var(--paper);border:8px solid #e6d5b6;outline:1px solid #b99b6d;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:28px 25px;text-align:center;position:relative;box-shadow:0 20px 60px #0007}
+.close{position:absolute;right:9px;top:7px;border:0;background:none;box-shadow:none;font-size:28px;padding:3px 9px}
+.modal small{color:#987648;letter-spacing:2px;font-style:italic}.modal h2{font-size:32px;font-weight:normal;margin:9px 24px;color:#604132}.modal p{font-size:18px;line-height:1.4}
+audio{width:100%;margin:12px 0;display:block}.nav{display:flex;gap:10px;margin-top:12px}.nav button{flex:1}
+@media(max-width:600px){main{padding:12px 8px 26px}.frame{border-width:5px}.actions{justify-content:center}.status{order:-1;flex-basis:100%}.modal{padding:24px 15px}.modal h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">Une histoire à découvrir au fil des jours</div><h1>Le petit train de Noël</h1><p class="sub">Un voyage enchanté jusqu’au grand banquet de la forêt</p></header>
+<div class="frame"><svg id="scene" viewBox="0 0 1200 560" role="img" aria-label="Paysage d'hiver avec un train rouge et 24 étoiles">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9bdc1"/><stop offset="1" stop-color="#f2ead8"/></linearGradient><linearGradient id="snowbg" x2="0" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#d8dfd8"/></linearGradient><linearGradient id="engine" x2="0" y2="1"><stop stop-color="#c65b46"/><stop offset="1" stop-color="#702a25"/></linearGradient><linearGradient id="starGold" x2="0" y2="1"><stop stop-color="#fff3b7"/><stop offset="1" stop-color="#bd8738"/></linearGradient></defs>
+<rect width="1200" height="560" fill="url(#sky)"/><circle cx="1020" cy="90" r="32" fill="#fff3d4" opacity=".8"/>
+<path d="M0 300 145 100 265 270 420 75 590 290 735 110 880 285 1030 85 1200 300V560H0Z" fill="#84999b"/>
+<path d="m85 184 60-84 60 93-40-18-20 18-22-17zM352 160l68-85 78 132-55-29-24 17-28-24zM675 181l60-71 73 120-50-28-25 16-25-23zM950 169l80-84 82 125-66-36-26 18-29-23z" fill="#f8f2e3"/>
+<path d="M0 320Q180 260 360 325T720 320T1200 295V560H0Z" fill="#a9bbb5"/>
+<g fill="#3c594c"><path d="M0 410 55 255 110 410H85L145 235 205 410H175L230 275 285 410Z"/><path d="M840 420 900 245 960 420H930L995 230 1060 420H1030L1090 275 1150 420Z"/></g>
+<g transform="translate(430 285)"><path d="M0 85V20L60-22l62 42v65Z" fill="#a87354" stroke="#75513e" stroke-width="3"/><path d="m-8 22 68-53 70 53-10 10-60-45-58 45Z" fill="#713f36"/><rect x="18" y="46" width="22" height="25" fill="#f7d58b"/><rect x="78" y="46" width="22" height="25" fill="#f7d58b"/><path d="M125 85V38l48-33 48 33v47Z" fill="#b7815e"/><path d="m118 40 55-42 57 42-9 9-48-34-47 34Z" fill="#744239"/><rect x="145" y="50" width="19" height="22" fill="#f7d58b"/></g>
+<path d="M0 370Q180 338 340 375T700 367T1200 350V560H0Z" fill="url(#snowbg)"/>
+<g fill="#365344"><path d="M15 455 65 315 115 455H95L150 335 205 455H180L235 350 290 455Z"/><path d="M930 455 980 310 1030 455H1005L1060 330 1115 455H1090L1140 350 1190 455Z"/></g>
+<!-- sleepers and twin rails -->
+<path d="M-25 488C145 456 260 510 405 484S650 450 770 477 1030 512 1225 452" fill="none" stroke="#806d58" stroke-width="35" opacity=".35"/>
+<path id="railA" d="M-25 478C145 446 260 500 405 474S650 440 770 467 1030 502 1225 442" fill="none" stroke="#554a40" stroke-width="5"/>
+<path id="railB" d="M-25 498C145 466 260 520 405 494S650 460 770 487 1030 522 1225 462" fill="none" stroke="#554a40" stroke-width="5"/>
+<g stroke="#795e48" stroke-width="7" stroke-linecap="round"><path d="M45 465l4 24M110 458l4 24M175 464l4 24M240 475l4 24M305 482l4 24M370 480l4 24M435 464l4 24M500 450l4 24M565 445l4 24M630 447l4 24M695 455l4 24M760 464l4 24M825 477l4 24M890 488l4 24M955 493l4 24M1020 483l4 24M1085 468l4 24M1150 451l4 24"/></g>
+<g id="stars"></g>
+<g id="train"><g class="smoke" fill="#fff" opacity=".6"><circle cx="-5" cy="-65" r="9"/><circle cx="-14" cy="-80" r="6"/></g><rect x="-48" y="-35" width="84" height="32" rx="5" fill="url(#engine)" stroke="#542a24" stroke-width="3"/><rect x="-23" y="-60" width="38" height="28" rx="3" fill="#a43d32" stroke="#542a24" stroke-width="3"/><rect x="-17" y="-54" width="25" height="17" fill="#f4d28a"/><rect x="-7" y="-80" width="14" height="22" fill="#63332a"/><path d="M-12 -81h24v5h-24z" fill="#482e27"/><path d="M-48 -3h92" stroke="#4d2a24" stroke-width="5"/><g fill="#e5c27b" stroke="#51352c" stroke-width="3"><circle class="wheel" cx="-29" cy="3" r="10"/><circle class="wheel" cx="0" cy="3" r="10"/><circle class="wheel" cx="29" cy="3" r="10"/></g><g stroke="#654238" stroke-width="2"><path d="M-29 -6v18m-9-9h18M0 -6v18m-9-9h18M29 -6v18m-9-9h18"/></g></g>
+<g fill="#fff" opacity=".8"><circle class="snow" cx="90" cy="-5" r="3"/><circle class="snow" cx="260" cy="20" r="2" style="animation-delay:-4s"/><circle class="snow" cx="440" cy="-15" r="3" style="animation-delay:-2s"/><circle class="snow" cx="640" cy="15" r="2" style="animation-delay:-6s"/><circle class="snow" cx="820" cy="-10" r="3" style="animation-delay:-3s"/><circle class="snow" cx="1050" cy="20" r="2" style="animation-delay:-5s"/></g>
+<text x="600" y="545" text-anchor="middle" fill="#897761" font-size="16" font-style="italic">La neige garde les secrets des beaux voyages…</text>
+</svg></div>
+<div class="actions"><button id="prev">← Revenir</button><div class="status" id="status">Le voyage commencera le 1er décembre</div><button id="next">Étape suivante →</button></div>
+<div class="count" id="count"></div><p class="tip">Choisis une étoile dorée pour retrouver ton histoire du jour. Les étoiles pâles attendent leur tour.</p>
+</main>
+<div class="modal-bg" id="backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="title"><button class="close" id="close" aria-label="Fermer">×</button><small id="day"></small><h2 id="title"></h2><p id="desc">Installe-toi confortablement et laisse-toi emporter par l'histoire…</p><audio id="player" controls preload="metadata"></audio><p id="audioStatus" style="font-size:14px;color:#806d58;font-style:italic">Bonne écoute !</p><div class="nav"><button id="back">← Précédent</button><button id="forward">Suivant →</button></div></section></div>
+<script>
+const chapters=['Une mystérieuse invitation','Les provisions de Gaston','La lanterne d’Hector','Le pont de Félix','Le grand sapin de Barnabé','La petite voix de Plume','Les lanternes d’Oscar','La guirlande de Margot','Le sac de Timéo','Le télescope de Célestin','La course de Léonie','Le barrage d’Anatole','Le secret d’Iris','Les traces de Balthazar','Les petits cadeaux de Pépita','Le verger d’Augustin','Le corbeau et le panier','La course de Lucien','La lanterne de Blanche et Agathe','Le rêve de Noé','Le carnet d’Églantine','La lettre retrouvée','Le chemin de Firmin','Le grand banquet de Noël'];
+const coords=[[120,265],[245,335],[360,290],[500,260],[635,320],[765,270],[890,325],[1060,265],[90,380],[205,405],[330,370],[455,345],[585,390],[710,360],[830,400],[970,375],[1110,390],[160,445],[415,430],[640,420],[850,440],[1030,425],[300,220],[940,210]];
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+function parisDate(){let p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let o={};p.forEach(x=>o[x.type]=x.value);return new Date(+o.year,+o.month-1,+o.day)}
+function unlocked(){let d=parisDate(),s=new Date(2026,11,1),e=new Date(2026,11,24);if(d<s)return 0;if(d>e)return 24;return d.getDate()}
+let chosen=1;
+function makeStars(){coords.forEach((c,j)=>{let i=j+1,g=document.createElementNS(ns,'g');g.setAttribute('class','star');g.dataset.i=i;g.setAttribute('transform',`translate(${c[0]} ${c[1]})`);let halo=document.createElementNS(ns,'circle');halo.setAttribute('r',17);halo.setAttribute('fill','#fff0ad');halo.setAttribute('opacity','.25');g.append(halo);let star=document.createElementNS(ns,'path');star.setAttribute('d','M0 -13L3.5 -4.5 13 -4 5.5 2 8 11 0 6 -8 11 -5.5 2 -13 -4 -3.5 -4.5Z');star.setAttribute('stroke','#fff0b8');star.setAttribute('stroke-width','1.5');g.append(star);let n=document.createElementNS(ns,'text');n.setAttribute('y','4');n.setAttribute('text-anchor','middle');n.setAttribute('font-size','10');n.setAttribute('fill','#65492c');n.textContent=i;g.append(n);g.addEventListener('click',()=>{if(i<=unlocked())openChapter(i)});$('stars').append(g)})}
+function paint(){let u=unlocked();document.querySelectorAll('.star').forEach(g=>{let ok=+g.dataset.i<=u;g.classList.toggle('locked',!ok);g.classList.toggle('ready',ok);g.querySelector('path').setAttribute('fill',ok?'url(#starGold)':'#b8aa91');g.querySelector('text').setAttribute('fill',ok?'#65492c':'#716858')});$('prev').disabled=!u||chosen<=1;$('next').disabled=!u||chosen>=u;$('status').textContent=u?`${u} étape${u>1?'s':''} sur 24 découvert${u>1?'es':'e'}`:'Le voyage commencera le 1er décembre 2026';let d=parisDate();if(!u){let days=Math.ceil((new Date(2026,11,1)-d)/86400000);$('count').textContent=`Encore ${days} jour${days>1?'s':''} avant le départ…`}else $('count').textContent=u<24?`Le train a parcouru ${u} étape${u>1?'s':''}. La suite demain !`:'Le grand banquet est arrivé : les 24 étapes sont ouvertes !';moveTrain(u)}
+function moveTrain(u){let path=$('railA'),len=path.getTotalLength(),pos=u?Math.min(.98,(u-1)/23):.02,p=path.getPointAtLength(len*pos),q=path.getPointAtLength(Math.min(len,len*pos+2)),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;$('train').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${a})`)}
+function openChapter(i){chosen=i;$('day').textContent=`Étape ${i} · ${i===1?'1er':i} décembre`;$('title').textContent=chapters[i-1];$('desc').textContent=i===24?'Le voyage s’achève autour du grand banquet… mais tu pourras revenir écouter cette histoire quand tu le souhaites.':'Installe-toi confortablement, appuie sur lecture et retrouve cette histoire.';let a=$('player');a.pause();a.src=`audio/jour-${String(i).padStart(2,'0')}.m4a`;a.load();$('audioStatus').textContent='Si la lecture ne démarre pas immédiatement, appuie sur le bouton Lecture du lecteur.';$('back').disabled=i<=1;$('forward').disabled=i>=unlocked();$('backdrop').classList.add('show')}
+function close(){ $('player').pause();$('backdrop').classList.remove('show')}
+$('close').onclick=close;$('backdrop').addEventListener('click',e=>{if(e.target===$('backdrop'))close()});$('back').onclick=()=>{if(chosen>1)openChapter(chosen-1)};$('forward').onclick=()=>{if(chosen<unlocked())openChapter(chosen+1)};$('prev').onclick=()=>{if(chosen>1&&unlocked())openChapter(chosen-1)};$('next').onclick=()=>{if(chosen<unlocked())openChapter(chosen+1)};
+makeStars();paint();setInterval(paint,60000);
+</script></body></html>
